@@ -15,7 +15,7 @@ def verify(root, url=None):
     if manifest.is_symlink():
         raise ValueError("Manifest must not be a symlink")
     entries = {}
-    for line in manifest.read_text().splitlines():
+    for line in manifest.read_text(encoding="utf-8").splitlines():
         digest, name = line.split("  ", 1)
         if name not in FILES or name in entries:
             raise ValueError(f"Unexpected or duplicate manifest entry: {name}")

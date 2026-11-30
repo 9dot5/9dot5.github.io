@@ -178,35 +178,35 @@
         </li>
         <li>
           <div class="panel">
-            <p class="font-monospace small text-primary mb-1">jan 2026 — jun 2026</p>
+            <p class="font-monospace small text-primary mb-1"><span class="en">Jan 2026 — Jun 2026</span><span class="pt">jan 2026 — jun 2026</span></p>
             <h4 class="h5 fw-semibold text-body-emphasis mb-1"><span class="en">Infrastructure / DevOps</span><span class="pt">Infraestrutura / DevOps</span></h4>
             <p class="small text-body-secondary mb-0">Agap2IT · <span class="en">Internal Project</span><span class="pt">Projeto interno</span></p>
           </div>
         </li>
         <li>
           <div class="panel">
-            <p class="font-monospace small text-primary mb-1">mar 2023 — dez 2025</p>
+            <p class="font-monospace small text-primary mb-1"><span class="en">Mar 2023 — Dec 2025</span><span class="pt">mar 2023 — dez 2025</span></p>
             <h4 class="h5 fw-semibold text-body-emphasis mb-1"><span class="en">DevOps Engineer / Release Manager</span><span class="pt">Engenheiro DevOps / Release Manager</span></h4>
             <p class="small text-body-secondary mb-0">Agap2IT · A-to-Be (Grupo Brisa)</p>
           </div>
         </li>
         <li>
           <div class="panel">
-            <p class="font-monospace small text-primary mb-1">out 2021 — fev 2023</p>
+            <p class="font-monospace small text-primary mb-1"><span class="en">Oct 2021 — Feb 2023</span><span class="pt">out 2021 — fev 2023</span></p>
             <h4 class="h5 fw-semibold text-body-emphasis mb-1"><span class="en">Unpaid Leave</span><span class="pt">Licença sem vencimento</span></h4>
             <p class="small text-body-secondary mb-0"><span class="en">Academic focus</span><span class="pt">Foco académico</span></p>
           </div>
         </li>
         <li>
           <div class="panel">
-            <p class="font-monospace small text-primary mb-1">out 2019 — set 2021</p>
+            <p class="font-monospace small text-primary mb-1"><span class="en">Oct 2019 — Sep 2021</span><span class="pt">out 2019 — set 2021</span></p>
             <h4 class="h5 fw-semibold text-body-emphasis mb-1"><span class="en">Full-Stack Developer</span><span class="pt">Programador Full-Stack</span></h4>
             <p class="small text-body-secondary mb-0">Agap2IT · Santander</p>
           </div>
         </li>
         <li>
           <div class="panel">
-            <p class="font-monospace small text-primary mb-1">fev 2018 — set 2019</p>
+            <p class="font-monospace small text-primary mb-1"><span class="en">Feb 2018 — Sep 2019</span><span class="pt">fev 2018 — set 2019</span></p>
             <h4 class="h5 fw-semibold text-body-emphasis mb-1"><span class="en">Full-Stack Developer &amp; Tester</span><span class="pt">Programador Full-Stack e Tester</span></h4>
             <p class="small text-body-secondary mb-0">Everis Centers · MAPFRE Malta / SIBS / ANDBANK</p>
           </div>
@@ -297,10 +297,11 @@
 
       // Copy chips: put the plain text on the clipboard and flash a check mark
       document.querySelectorAll('.tag-copy').forEach(function (chip) {
+        var icon = chip.querySelector('i');
+        var original = icon.className;
         chip.addEventListener('click', function () {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) return;
           var text = (root.lang === 'pt' && chip.getAttribute('data-copy-pt')) || chip.getAttribute('data-copy');
-          var icon = chip.querySelector('i');
-          var original = icon.className;
           var toast = document.getElementById('copy-status');
           navigator.clipboard.writeText(text).then(function () {
             icon.className = 'fa-solid fa-check text-primary me-2';
@@ -317,11 +318,12 @@
             toast.hideTimer = setTimeout(function () {
               toast.classList.remove('show');
             }, 1500);
-            setTimeout(function () {
+            clearTimeout(chip.resetTimer);
+            chip.resetTimer = setTimeout(function () {
               icon.className = original;
               chip.classList.remove('copied');
             }, 1500);
-          });
+          }).catch(function () {});
         });
       });
 
